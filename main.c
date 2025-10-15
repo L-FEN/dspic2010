@@ -1,12 +1,12 @@
-#include <p30f2010.h>
-#define FCY     24576000
-#include <libpic30.h> 
+#include <xc.h>
+#define FCY     24576000UL
+#include <libpic30.h>
 
 
 _FOSC(CSW_ON_FSCM_OFF & XT_PLL16);
 _FWDT(WDT_OFF);
 _FBORPOR(MCLR_EN & PBOR_ON & BORV_27 & RST_PWMPIN & PWMxH_ACT_HI & PWMxL_ACT_HI);
-_FGS (CODE_PROT_ON)
+_FGS(CODE_PROT_ON);
 
 
 
@@ -59,16 +59,16 @@ extern unsigned int  solarstarted;
 //////////////////////////////////////////////////////////////////////////////////////////
 int main (void)
 {
-__asm("CLR TRISF"); 
+TRISF = 0x0000;
 TRISE=0X0100;
-__asm("CLR TRISD"); 
-__asm("CLR TRISC"); 
+TRISD = 0x0000;
+TRISC = 0x0000;
 TRISB=0XFFFF;
-__asm("CLR OVDCON"); 
+OVDCON = 0x0000;
 
 PORTFbits.RF2 = 1;
 PORTFbits.RF3 = 1;
-__asm("CLR PWMCON1");
+PWMCON1 = 0x0000;
 PTCONbits.PTEN = 0;
 delay_ms(20); 
 pwon=0;
